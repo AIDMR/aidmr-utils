@@ -30,9 +30,9 @@ silently clobbered the first.
 Three jobs, three fields:
 
 * **tab** — which dashboard tab this measurement belongs in, and the directory
-  it is written to: `qc`, `function`, `flow`, `planning`.
+  it is written to: `qc`, `function`, `flow`, `planning`, `ti`.
 * **program** — which model produced it: `cmrq`, `bpf`, `aifs`, `amp3d`,
-  `amplax2sax`. Shown in the UI and used to tell two programs apart inside one
+  `amplax2sax`, `ati`. Shown in the UI and used to tell two programs apart inside one
   tab.
 * **section** — one renderable block within that tab, with a `kind` saying how
   to draw it. A tab holds any number of sections, of any mix of kinds, from any
@@ -148,7 +148,9 @@ def _check_utils_version(dd: dict) -> None:
 #:   rwma     — 1..N cines in a grid + an interpretation banner   (BPF)
 #:   flow     — images + graphs + metrics + aliasing verdict      (AIFS)
 #:   planning — images + found/missing views + slice-memory XML   (AMP)
-SECTION_KINDS = ('quality', 'biplane', 'rwma', 'flow', 'planning')
+#:   ti       — chosen frame + strip of all frames + a graph of confidence
+#:              against inversion time + metrics + XML              (ATI)
+SECTION_KINDS = ('quality', 'biplane', 'rwma', 'flow', 'planning', 'ti')
 
 # ---------------------------------------------------------------------------
 # Issues

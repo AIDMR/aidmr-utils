@@ -37,6 +37,13 @@ def test_round_trip_preserves_the_payload():
     assert back.to_dict() == dd
 
 
+def test_a_ti_section_keeps_its_own_fields():
+    r = a_result(tab='ti', program='ati')
+    r.add_section('ti_scout', 'ti', image_dicts=[], chosen_index=3)
+    section, = AIDMRResult.from_dict(r.to_dict())._data['sections']
+    assert (section['kind'], section['chosen_index']) == ('ti', 3)
+
+
 def test_rehydration_keeps_the_programs_inference_time():
     """FIRE rehydrating a payload is not a new inference."""
     r = a_result()
